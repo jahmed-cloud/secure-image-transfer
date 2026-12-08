@@ -1,11 +1,12 @@
 # Example: serve the portal on http://localhost:8080
 #   docker compose up -d
-# Remove `build: .` to only pull the published image.
+# Remove `build: .` to only pull the published image. The same image is on
+# GitHub Container Registry: ghcr.io/jahmed-cloud/secure-image-transfer:latest
 name: secure-image-transfer
 
 services:
   portal:
-    image: docker.io/jahmedcloud/secure-image-transfer:latest
+    image: docker.io/jahmed22/secure-image-transfer:latest
     build: .
     container_name: secure-image-transfer
     ports:
