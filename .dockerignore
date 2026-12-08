@@ -1,0 +1,4 @@
+# Send only the page and its diagrams to the build.
+*
+!Secure-Image-Transfer-Portal.html
+!flows/

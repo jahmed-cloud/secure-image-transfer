@@ -1,0 +1,21 @@
+# Example: serve the portal on http://localhost:8080
+#   docker compose up -d
+# Remove `build: .` to only pull the published image.
+name: secure-image-transfer
+
+services:
+  portal:
+    image: docker.io/jahmedcloud/secure-image-transfer:latest
+    build: .
+    container_name: secure-image-transfer
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
